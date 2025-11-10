@@ -1,10 +1,12 @@
-﻿import cv2
+import cv2
+import mediapipe as mp
 from ai_face_persona.face_detector import FaceMeshDetector
 from ai_face_persona.overlay_utils import draw_landmarks
 from ai_face_persona.deep_emotion_model import DeepEmotionModel
 
 def main():
     cap = cv2.VideoCapture(0)
+    detector = FaceMeshDetector(static_mode=False, max_faces=1, refine=False)
     if not cap.isOpened():
         print("Could not open webcam.")
         return

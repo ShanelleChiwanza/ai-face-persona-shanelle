@@ -1,4 +1,4 @@
-﻿import cv2
+import cv2
 import mediapipe as mp
 
 class FaceMeshDetector:
@@ -14,5 +14,4 @@ class FaceMeshDetector:
 
     def find_face_mesh(self, frame):
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        results = self.face_mesh.process(rgb)
-        return results
+        return self.face_mesh.process(rgb)
